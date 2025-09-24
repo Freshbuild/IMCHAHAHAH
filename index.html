@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conseils en alimentation et Nutrition</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        background: #f7fff7;
+        color: #333;
+        transition: background 0.5s;
+    }
+
+    header {
+        background: linear-gradient(90deg, #4CAF50, #81C784);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.1rem;
+    }
+
+    header .center-text {
+        font-weight: bold;
+        text-align: center;
+        flex: 1;
+    }
+
+    header .icons {
+        display: flex;
+        gap: 10px;
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        display: block;
+        width: 80%;
+        max-width: 300px;
+        margin: 20px auto;
+        padding: 15px;
+        text-align: center;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-info { background: linear-gradient(90deg,#a3d8a3,#66bb6a); color: #fff; }
+    .btn-toxic { background: linear-gradient(90deg,#FFA726,#FFB74D); color: #333; }
+    .btn-conseil { background: linear-gradient(90deg,#29B6F6,#03A9F4); color: #fff; }
+    .btn-calc { background: linear-gradient(90deg,#4CAF50,#388E3C); color: #fff; }
+    .btn-close { background: #ccc; margin-top: 10px; }
+
+    .panel {
+        width: 90%;
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        display: none;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.5s;
+    }
+
+    .panel.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 20px;
+        font-size: 0.9rem;
+        background: #e8f5e9;
+        color: #333;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    .result {
+        margin-top: 15px;
+        padding: 10px;
+        background: #e8f5e9;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .definition {
+        color: #388E3C;
+        cursor: pointer;
+        font-weight: bold;
+        border-bottom: 1px dashed #388E3C;
+    }
+
+    .conseil-list {
+        padding-left: 20px;
+    }
+
+    ul.detail-list {
+        padding-left: 20px;
+    }
+
+    ul.detail-list li {
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div>STA 🩺</div>
+    <div class="center-text">Conseils en alimentation et Nutrition 🍏🩺</div>
+    <div class="icons">🥦🍎🥛🥩</div>
+</header>
+
+<!-- Boutons -->
+<button class="btn btn-info" onclick="togglePanel('infoPanel')">Informations</button>
+<button class="btn btn-toxic" onclick="togglePanel('toxicPanel')">Toxicologie alimentaire</button>
+<button class="btn btn-conseil" onclick="togglePanel('conseilPanel')">Conseils au quotidien</button>
+<button class="btn btn-calc" onclick="togglePanel('imcPanel')">Calculer IMC</button>
+
+<!-- Information Panel -->
+<div class="panel" id="infoPanel">
+    <h2>Informations</h2>
+
+    <p><strong>IMC :</strong> L’Indice de Masse Corporelle est un outil permettant d’évaluer la corpulence d’une personne en utilisant le rapport poids/taille². <em>Remarque :</em> L’IMC ne fait pas la distinction entre la masse musculaire et la masse grasse, il peut donc ne pas refléter exactement la composition corporelle.</p>
+    <p><strong>Nutrition humaine :</strong> La nutrition humaine est l’étude et la pratique de l’apport, de la transformation et de l’utilisation des nutriments par l’organisme pour assurer croissance, réparation et maintien de la santé.</p>
+    <p><strong>Aliment :</strong> Un aliment est toute substance consommée par un individu qui apporte des nutriments essentiels pour le fonctionnement de l’organisme.</p>
+
+    <h3>7 groupes d’aliments</h3>
+    <ul class="detail-list">
+        <li><strong>Céréales et féculents :</strong> Catégorie d’aliments riches en glucides complexes qui servent de source principale d’énergie pour le corps.
+        <em>Exemples :</em> riz, pâtes, pain, pommes de terre.</li>
+        <li><strong>Fruits et légumes :</strong> Aliments d’origine végétale riches en vitamines, minéraux, fibres et antioxydants.
+        <em>Exemples :</em> carottes, mangue, épinards, banane.</li>
+        <li><strong>Produits laitiers :</strong> Aliments issus du lait, riches en calcium et protéines.
+        <em>Exemples :</em> lait, yaourt, fromage.</li>
+        <li><strong>Viandes, poissons et œufs :</strong> Aliments riches en protéines et minéraux essentiels.
+        <em>Exemples :</em> poulet, poisson, œufs, viande rouge.</li>
+        <li><strong>Matières grasses :</strong> Aliments contenant des lipides nécessaires à l’énergie.
+        <em>Exemples :</em> huile d’olive, beurre, noix, avocat.</li>
+        <li><strong>Produits sucrés :</strong> Aliments apportant des glucides simples et énergie rapide.
+        <em>Exemples :</em> sucre, miel, confiture, pâtisseries.</li>
+        <li><strong>Boissons et eau :</strong> Liquides essentiels pour l’hydratation et le bon fonctionnement de l’organisme.
+        <em>Exemples :</em> eau, jus naturel, tisanes.</li>
+    </ul>
+
+    <h3>Types d’aliments</h3>
+    <ul class="detail-list">
+        <li><strong>Aliments énergétiques :</strong> Fournissent l’énergie nécessaire pour les activités quotidiennes.
+        <em>Exemples :</em> riz, pâtes, huile, beurre.</li>
+        <li><strong>Aliments bâtisseurs :</strong> Aident à construire et réparer l’organisme.
+        <em>Exemples :</em> viande, œufs, lait, poisson.</li>
+        <li><strong>Aliments fonctionnels :</strong> Favorisent la santé et le bien-être.
+        <em>Exemples :</em> fruits riches en antioxydants, légumes, yaourt fermenté.</li>
+    </ul>
+
+    <h3>Sources d’aliments</h3>
+    <ul class="detail-list">
+        <li><strong>D’origine animale :</strong> Viande, lait, œufs, poisson.</li>
+        <li><strong>D’origine végétale :</strong> Fruits, légumes, céréales, légumineuses.</li>
+        <li><strong>Synthétique :</strong> Additifs, compléments alimentaires.</li>
+    </ul>
+
+    <button class="btn btn-close" onclick="togglePanel('infoPanel')">Fermer</button>
+</div>
+
+<!-- Toxicologie Panel -->
+<div class="panel" id="toxicPanel">
+    <h2>Toxicologie alimentaire</h2>
+    <p><strong>Définition :</strong> La toxicologie alimentaire est la science qui étudie les substances toxiques présentes dans les aliments, leurs sources, leurs effets et leurs mécanismes sur la santé humaine.</p>
+    <h3>Causes :</h3>
+    <ul class="detail-list">
+        <li>Contaminations bactériennes ou virales : salmonelles, E.coli, listeria.</li>
+        <li>Produits chimiques : pesticides, métaux lourds, additifs non conformes.</li>
+        <li>Objets étrangers : morceaux de verre, plastique, métal.</li>
+        <li>Mauvaise conservation : cuisson insuffisante, rupture de la chaîne du froid.</li>
+    </ul>
+    <h3>Conséquences :</h3>
+    <ul class="detail-list">
+        <li>Intoxications aiguës : vomissements, diarrhées, fièvre, déshydratation.</li>
+        <li>Maladies chroniques : cancers, troubles hépatiques ou rénaux, anomalies neurologiques.</li>
+        <li>Effets plus graves : enfants, femmes enceintes, personnes âgées.</li>
+    </ul>
+    <h3>Prévention :</h3>
+    <ul class="detail-list">
+        <li>Laver soigneusement fruits et légumes, cuire correctement les aliments.</li>
+        <li>Respecter la chaîne du froid et les dates de péremption.</li>
+        <li>Éviter les aliments douteux ou trop transformés.</li>
+        <li>Privilégier aliments naturels, locaux et bien conservés.</li>
+    </ul>
+    <button class="btn btn-close" onclick="togglePanel('toxicPanel')">Fermer</button>
+</div>
+
+<!-- Conseils Panel -->
+<div class="panel" id="conseilPanel">
+    <h2>Conseils au quotidien pour rester en bonne santé</h2>
+    <ul class="conseil-list">
+        <li>Mangez équilibré : légumes, fruits, protéines et glucides à chaque repas.</li>
+        <li>Buvez 1,5 à 2 litres d’eau par jour pour une hydratation optimale.</li>
+        <li>Pratiquez une activité physique régulière : marche, vélo, sport 3-5 fois/semaine.</li>
+        <li>Privilégiez aliments frais et locaux, limitez les transformés et sucrés.</li>
+        <li>Dormez 7 à 9 heures par nuit, respectez un rythme régulier.</li>
+        <li>Gérez le stress avec des techniques de relaxation, méditation ou loisirs.</li>
+        <li>Maintenez l’hygiène alimentaire : lavage des mains, conservation correcte des aliments.</li>
+    </ul>
+    <button class="btn btn-close" onclick="togglePanel('conseilPanel')">Fermer</button>
+</div>
+
+<!-- IMC Panel -->
+<div class="panel" id="imcPanel">
+    <h2>Calculez votre IMC</h2>
+    <label>Poids (kg)</label>
+    <input type="number" id="poids" placeholder="Ex: 70">
+    <label>Taille (cm)</label>
+    <input type="number" id="taille" placeholder="Ex: 170">
+    <label>Âge (années)</label>
+    <input type="number" id="age" placeholder="Ex: 25">
+    <label>Sexe</label>
+    <select id="sexe">
+        <option value="M">M</option>
+        <option value="F">F</option>
+    </select>
+    <button class="btn btn-calc" onclick="calculIMC()">Calculer</button>
+    <div class="result" id="resultIMC" style="display:none;"></div>
+    <button class="btn btn-close" onclick="togglePanel('imcPanel')">Fermer</button>
+</div>
+
+<footer>
+    <div>© 2025 — Site éducatif sur l’alimentation et la nutrition</div>
+    <div>Réalisé par IDM</div>
+</footer>
+
+<script>
+function togglePanel(id) {
+    const panel = document.getElementById(id);
+    panel.classList.toggle('show');
+}
+
+function calculIMC() {
+    const poids = parseFloat(document.getElementById('poids').value);
+    const tailleCm = parseFloat(document.getElementById('taille').value);
+    const age = parseInt(document.getElementById('age').value);
+    const sexe = document.getElementById('sexe').value;
+    const resultDiv = document.getElementById('resultIMC');
+
+    if(!poids || !tailleCm || !age) {
+        alert("Veuillez remplir tous les champs.");
+        return;
+    }
+
+    const tailleM = tailleCm / 100;
+    const imc = poids / (tailleM * tailleM);
+    let conseil = "";
+
+    if(imc < 18.5) conseil = "Votre IMC indique que vous êtes en insuffisance pondérale. Mangez plus équilibré et riche en protéines, consultez un nutritionniste si nécessaire.";
+    else if(imc >= 18.5 && imc < 25) conseil = "Votre IMC est normal. Continuez un mode de vie sain et équilibré.";
+    else if(imc >= 25 && imc < 30) conseil = "Votre IMC indique un surpoids. Réduisez les aliments riches en sucres et graisses, pratiquez une activité physique régulière.";
+    else conseil = "Votre IMC indique l'obésité. Consultez un professionnel de santé pour un suivi adapté et adoptez un régime équilibré avec activité physique.";
+
+    resultDiv.style.display = "block";
+        resultDiv.innerHTML = `Votre IMC est : <strong>${imc.toFixed(2)}</strong><br>${conseil}`;
+}
+</script>
+
+</body>
+</html>
